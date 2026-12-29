@@ -4,6 +4,7 @@ import org.skypro.skyshop.model.article.Article;
 import org.skypro.skyshop.model.product.*;
 import org.skypro.skyshop.model.search.Searchable;
 import org.springframework.stereotype.Service;
+import java.util.Optional;
 
 import java.util.*;
 
@@ -19,18 +20,32 @@ public class StorageService {
     }
 
     private void fillTestData() {
-        products.put(UUID.randomUUID(), new SimpleProduct(UUID.randomUUID(), "Хлеб", 50));
-        products.put(UUID.randomUUID(), new SimpleProduct(UUID.randomUUID(), "Молоко", 80));
-        products.put(UUID.randomUUID(), new SimpleProduct(UUID.randomUUID(), "Молоко", 80));
-        products.put(UUID.randomUUID(), new DiscountedProduct(UUID.randomUUID(), "Ноутбук", 85000, 15));
-        products.put(UUID.randomUUID(), new DiscountedProduct(UUID.randomUUID(), "Наушники", 2500, 50));
-        products.put(UUID.randomUUID(), new FixPriceProduct(UUID.randomUUID(), "Скрепка"));
+        UUID id = UUID.randomUUID();
+        products.put(id, new SimpleProduct(id, "Хлеб", 50));
 
-        articles.put(UUID.randomUUID(), new Article(UUID.randomUUID(), "Польза молока",
+        id = UUID.randomUUID();
+        products.put(id, new SimpleProduct(id, "Молоко", 80));
+
+        id = UUID.randomUUID();
+        products.put(id, new SimpleProduct(id, "Молоко", 80));
+
+        id = UUID.randomUUID();
+        products.put(id, new DiscountedProduct(id, "Ноутбук", 85000, 15));
+
+        id = UUID.randomUUID();
+        products.put(id, new DiscountedProduct(id, "Наушники", 2500, 50));
+
+        id = UUID.randomUUID();
+        products.put(id, new FixPriceProduct(id, "Скрепка"));
+
+        UUID articleId = UUID.randomUUID();
+        articles.put(articleId, new Article(articleId, "Польза молока",
                 "Молоко содержит кальций, белок и витамины группы B."));
-        articles.put(UUID.randomUUID(), new Article(UUID.randomUUID(), "Как выбрать хлеб",
+        articleId = UUID.randomUUID();
+        articles.put(articleId, new Article(articleId, "Как выбрать хлеб",
                 "Смотрите на состав: мука, вода, соль и закваска — минимум."));
-        articles.put(UUID.randomUUID(), new Article(UUID.randomUUID(), "Ноутбук для учёбы",
+        articleId = UUID.randomUUID();
+        articles.put(articleId, new Article(articleId, "Ноутбук для учёбы",
                 "Для учёбы достаточно 16 ГБ оперативной памяти и SSD."));
     }
 
@@ -47,4 +62,8 @@ public class StorageService {
         all.addAll(products.values());
         all.addAll(articles.values());
         return all;
-    }}
+    }
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(products.get(id));
+    }
+}
